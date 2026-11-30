@@ -1,0 +1,15 @@
+{
+  "name": "Glass Memo",
+  "short_name": "Glass Memo",
+  "description": "구글 캘린더 연동 일정 + GitHub 동기화 메모",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1b1f3a",
+  "theme_color": "#1b1f3a",
+  "lang": "ko",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
