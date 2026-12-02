@@ -145,10 +145,10 @@ button{cursor:pointer;border:0;background:none}
 /* 탭바 */
 .tabbar{position:fixed;z-index:30;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 14px);display:flex;align-items:center;gap:10px}
 .tabs{display:flex;padding:5px;border-radius:32px;position:relative}
-.tab{position:relative;z-index:2;width:78px;height:54px;border-radius:27px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:600;color:var(--fg2);transition:color .25s}
+.tab{position:relative;z-index:2;width:68px;height:54px;border-radius:27px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:600;color:var(--fg2);transition:color .25s}
 .tab svg{width:23px;height:23px}
 .tab.on{color:var(--accent)}
-.lens{position:absolute;z-index:1;top:5px;left:5px;width:78px;height:54px;border-radius:27px;background:rgba(255,255,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -1px 2px rgba(0,0,0,.05),0 2px 10px rgba(0,0,0,.08);transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
+.lens{position:absolute;z-index:1;top:5px;left:5px;width:68px;height:54px;border-radius:27px;background:rgba(255,255,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -1px 2px rgba(0,0,0,.05),0 2px 10px rgba(0,0,0,.08);transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
 @media (prefers-color-scheme:dark){.lens{background:rgba(255,255,255,.14)}}
 .fab{width:64px;height:64px;border-radius:32px;display:grid;place-items:center;color:var(--accent)}
 .fab svg{width:28px;height:28px}
@@ -171,6 +171,30 @@ button{cursor:pointer;border:0;background:none}
 .sheet .btns{padding:14px 0 0}
 .sheet .btns .btn{flex:1}
 
+
+/* 일기 */
+.gate{margin:30px auto 0;max-width:380px;width:100%;padding:30px 22px 24px;display:flex;flex-direction:column;gap:12px;text-align:center}
+.gate .ico{font-size:46px;line-height:1}
+.gate h2{margin:4px 0 0;font-size:22px}
+.gate p{margin:0;font-size:13px;color:var(--fg2);line-height:1.55}
+.gate input{width:100%;border:1px solid var(--line);background:rgba(255,255,255,.35);border-radius:14px;padding:13px 14px;font-size:17px;outline:none;text-align:center;letter-spacing:2px}
+@media (prefers-color-scheme:dark){.gate input{background:rgba(255,255,255,.06)}}
+.gate .btn{height:46px;font-size:16px}
+.gate.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.dlist{flex:1;overflow-y:auto;padding:2px 2px 180px}
+.dlist::-webkit-scrollbar{display:none}
+.dday{font-size:13px;font-weight:700;color:var(--fg2);margin:16px 8px 8px}
+.dday:first-child{margin-top:2px}
+.dent{display:block;width:100%;text-align:left;padding:15px 17px;margin-bottom:10px}
+.dent .tm{display:flex;align-items:baseline;gap:8px}
+.dent .tm b{font-size:22px;font-weight:800;letter-spacing:-.5px}
+.dent .tm small{font-size:12px;color:var(--fg3)}
+.dent .loc{font-size:12.5px;color:var(--fg2);margin-top:3px}
+.dent p{white-space:pre-wrap;margin:9px 0 0;font-size:15px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.dmeta{font-size:13px;color:var(--fg2);line-height:1.6;margin:-4px 0 10px}
+.dmeta a{color:var(--accent);text-decoration:none}
+#dy-text{min-height:38vh}
 .toast{position:fixed;z-index:60;left:50%;top:calc(env(safe-area-inset-top) + 12px);transform:translate(-50%,-150%);padding:10px 18px;border-radius:20px;font-size:14px;font-weight:600;transition:transform .35s cubic-bezier(.2,.9,.25,1);max-width:90vw}
 .toast.on{transform:translate(-50%,0)}
 @media (min-width:900px){.view{padding-left:max(16px,calc(50vw - 440px));padding-right:max(16px,calc(50vw - 440px))}}
@@ -230,6 +254,23 @@ button{cursor:pointer;border:0;background:none}
     </div>
   </section>
 
+  <!-- 일기 -->
+  <section class="view" id="v-diary">
+    <div class="head">
+      <div><div class="sub">🔒 비밀번호 암호화 저장</div><h1>일기</h1></div>
+      <button class="pill glass" id="dy-lock" style="display:none">🔒 잠금</button>
+    </div>
+    <div class="gate glass" id="dy-gate">
+      <div class="ico">🔒</div>
+      <h2 id="dy-gt">일기 잠금</h2>
+      <p id="dy-gd">비밀번호 입력</p>
+      <input id="dy-pw" type="password" placeholder="비밀번호" autocomplete="current-password">
+      <input id="dy-pw2" type="password" placeholder="비밀번호 확인" autocomplete="new-password" style="display:none">
+      <button class="btn pri" id="dy-go">열기</button>
+    </div>
+    <div class="dlist" id="dy-list" style="display:none"></div>
+  </section>
+
   <!-- 설정 -->
   <section class="view" id="v-set">
     <div class="head"><div><div class="sub">Glass Memo</div><h1>설정</h1></div></div>
@@ -273,6 +314,7 @@ button{cursor:pointer;border:0;background:none}
     <div class="lens" id="lens"></div>
     <button class="tab on" data-v="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4.5" width="18" height="16" rx="4"/><path d="M3 9.5h18M8 3v3M16 3v3"/></svg>오늘</button>
     <button class="tab" data-v="notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>메모</button>
+    <button class="tab" data-v="diary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v16H6.5A1.5 1.5 0 0 0 5 20.5z"/><path d="M5 20.5A1.5 1.5 0 0 0 6.5 22H19v-3"/><rect x="10" y="9" width="5" height="4" rx="1"/><path d="M11 9V7.8a1.5 1.5 0 0 1 3 0V9"/></svg>일기</button>
     <button class="tab" data-v="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>설정</button>
   </div>
   <button class="fab glass" id="fab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
@@ -334,7 +376,7 @@ const persist=()=>{LS.set('gm_notes',notes);LS.set('gm_folders',folders)};
 const parse=t=>{const m=(t||'').match(/^# (.*)\n?\n?([\s\S]*)$/);return m?{title:m[1],body:m[2]}:{title:'',body:t||''}};
 const compose=(title,body)=>`# ${title}\n\n${body}`;
 const folderOf=rel=>rel.includes('/')?rel.slice(0,rel.lastIndexOf('/')):'';
-const liveNotes=()=>Object.values(notes).filter(n=>!n.deleted&&!n.fresh);
+const liveNotes=()=>Object.values(notes).filter(n=>!n.deleted&&!n.fresh&&!n.rel.startsWith('_diary/'));
 const allFolders=()=>{const s=new Set(Object.keys(folders).filter(k=>!folders[k].deleted));liveNotes().forEach(n=>{const f=folderOf(n.rel);if(f)s.add(f)});return [...s].sort((a,b)=>a==='Daily'?-1:b==='Daily'?1:a.localeCompare(b,'ko'))};
 const safeName=s=>(s||'').replace(/[\\/:*?"<>|#\n\r\t]/g,' ').replace(/\s+/g,' ').trim().slice(0,60);
 function uniqueRel(folder,base){let rel=`${folder?folder+'/':''}${base}.md`,i=2;while(notes[rel]&&!notes[rel].deleted)rel=`${folder?folder+'/':''}${base} (${i++}).md`;return rel}
@@ -379,7 +421,7 @@ async function sync(){
     for(const [f,sha] of Object.entries(rf)){if(f&&!folders[f])folders[f]={sha};else if(f)folders[f].sha=sha}
     persist();
     setSync('ok',`동기화 ${hm(new Date().getHours()*60+new Date().getMinutes())}`);
-    renderNotes();if(document.activeElement!==$('#daily'))loadDaily();
+    renderNotes();if(document.activeElement!==$('#daily'))loadDaily();if(document.querySelector('#v-diary.on'))Diary.key?renderDiaryList():renderDiary();
   }catch(e){console.error(e);setSync('err',e.status===401?'토큰 오류':e.status===404?'저장소 없음':'동기화 실패');}
   finally{syncing=false;if(syncAgain){syncAgain=false;scheduleSync()}}
 }
@@ -634,6 +676,103 @@ $('#ed-back').onclick=closeEditor;
 $('#ed-folder').onchange=()=>{edFlush()};
 $('#ed-del').onclick=()=>{if(!confirm('이 메모를 삭제할까요?'))return;const rel=editing;editing=null;if(notes[rel]?.sha)removeNote(rel);else delete notes[rel];persist();renderNotes();show('notes');if(rel===dailyRel())loadDaily();toast('삭제됨')};
 
+
+/* ========== 일기 (AES-GCM 암호화) ========== */
+const DROOT='_diary/',LOCK=DROOT+'.lock.md';
+const u8b64=u=>{let r='';for(let i=0;i<u.length;i+=0x8000)r+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(r)};
+const b64u8=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const Diary={
+  key:null,cache:{},
+  hasLock:()=>!!(notes[LOCK]&&!notes[LOCK].deleted),
+  async derive(pw,salt){const b=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:250000,hash:'SHA-256'},b,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])},
+  async enc(str,key=this.key){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(str)));return u8b64(iv)+':'+u8b64(ct)},
+  async dec(ivct,key=this.key){const [iv,ct]=ivct.split(':');return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64u8(iv)},key,b64u8(ct)))},
+  async setup(pw){const salt=crypto.getRandomValues(new Uint8Array(16));const key=await this.derive(pw,salt);upsert(LOCK,`GMLOCK1:${u8b64(salt)}:${await this.enc('glass-memo-diary',key)}`);this.key=key},
+  async unlock(pw){const [,salt,iv,ct]=notes[LOCK].text.trim().split(':');const key=await this.derive(pw,b64u8(salt));try{if(await this.dec(iv+':'+ct,key)!=='glass-memo-diary')throw 0}catch{return false}this.key=key;return true},
+  lock(){this.key=null;this.cache={};$('#dy-pw').value='';renderDiary()},
+  entries:()=>liveAll().filter(n=>n.rel.startsWith(DROOT)&&n.rel!==LOCK),
+  async read(n){const c=this.cache[n.rel];if(c&&c.raw===n.text)return c.obj;const t=n.text.trim();if(!t.startsWith('GMENC1:'))return null;try{const obj=JSON.parse(await this.dec(t.slice(7)));this.cache[n.rel]={raw:n.text,obj};return obj}catch{return null}},
+  async write(rel,obj){upsert(rel,'GMENC1:'+await this.enc(JSON.stringify(obj)))}
+};
+const liveAll=()=>Object.values(notes).filter(n=>!n.deleted&&!n.fresh);
+
+async function getPlace(){
+  const pos=await new Promise((res,rej)=>{if(!navigator.geolocation)return rej();navigator.geolocation.getCurrentPosition(res,rej,{enableHighAccuracy:true,timeout:12000,maximumAge:60000})}).catch(()=>null);
+  if(pos){
+    const {latitude:lat,longitude:lon,accuracy}=pos.coords;let addr='';
+    try{const j=await (await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}&zoom=18&addressdetails=1&accept-language=ko`)).json();const a=j.address||{};
+      addr=[a.province||a.state,a.city||a.town||a.county,a.borough||a.city_district||a.district,a.suburb||a.quarter||a.village||a.neighbourhood,a.road,a.house_number].filter((v,i,r)=>v&&r.indexOf(v)===i).join(' ');
+      if(a.building||a.amenity||a.office||a.industrial)addr+=` (${a.building||a.amenity||a.office||a.industrial})`;
+      addr=addr.trim()||j.display_name||''}catch{}
+    return {lat:+lat.toFixed(6),lon:+lon.toFixed(6),acc:Math.round(accuracy),addr:addr||`${lat.toFixed(5)}, ${lon.toFixed(5)}`,src:'gps'};
+  }
+  try{const j=await (await fetch('https://ipapi.co/json/')).json();if(j.latitude)return {lat:j.latitude,lon:j.longitude,addr:[j.region,j.city].filter(Boolean).join(' '),src:'ip'}}catch{}
+  return null;
+}
+const locLine=l=>!l?'위치 정보 없음':`<a href="https://map.kakao.com/link/map/${encodeURIComponent(l.addr)},${l.lat},${l.lon}" target="_blank" rel="noopener">${esc(l.addr)}</a>${l.src==='ip'?' · IP 기준 추정':l.acc?` · 오차 ±${l.acc}m`:''}`;
+const fmtDT=t=>{const d=new Date(t);return `${d.getFullYear()}.${pad(d.getMonth()+1)}.${pad(d.getDate())} (${WK[d.getDay()]}) ${hm(d.getHours()*60+d.getMinutes())}`};
+
+let gateMode='unlock';
+function renderDiary(){
+  const open=!!Diary.key;
+  $('#dy-gate').style.display=open?'none':'flex';$('#dy-list').style.display=open?'block':'none';$('#dy-lock').style.display=open?'':'none';
+  if(!open){
+    gateMode=Diary.hasLock()?'unlock':'setup';
+    $('#dy-gt').textContent=gateMode==='unlock'?'일기 잠금':'일기 비밀번호 설정';
+    $('#dy-gd').innerHTML=gateMode==='unlock'?'비밀번호 입력 시 열림':'일기는 이 비밀번호로 암호화되어 저장<br><b>비밀번호 분실 시 복구 불가</b>';
+    $('#dy-pw2').style.display=gateMode==='setup'?'':'none';$('#dy-go').textContent=gateMode==='unlock'?'열기':'설정';
+    return;
+  }
+  renderDiaryList();
+}
+async function renderDiaryList(){
+  const items=[];for(const n of Diary.entries()){const o=await Diary.read(n);if(o)items.push({rel:n.rel,...o})}
+  items.sort((a,b)=>b.created-a.created);
+  let h='',last='';
+  for(const e of items){const d=new Date(e.created);const day=`${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 ${WK[d.getDay()]}요일`;
+    if(day!==last){h+=`<div class="dday">${day}</div>`;last=day}
+    h+=`<button class="dent glass" data-r="${esc(e.rel)}"><div class="tm"><b>${hm(d.getHours()*60+d.getMinutes())}</b>${e.edited&&e.edited-e.created>60000?`<small>수정 ${fmtDT(e.edited)}</small>`:''}</div><div class="loc">📍 ${e.loc?esc(e.loc.addr):'위치 정보 없음'}</div><p>${esc(e.text)}</p></button>`}
+  $('#dy-list').innerHTML=h||'<div class="empty">작성한 일기 없음 — ＋ 버튼으로 작성</div>';
+}
+$('#dy-go').onclick=async()=>{
+  const pw=$('#dy-pw').value;if(!pw)return;
+  $('#dy-go').disabled=true;
+  try{
+    if(gateMode==='setup'){
+      if(pw.length<4){toast('4자 이상 입력');return}
+      if(pw!==$('#dy-pw2').value){toast('비밀번호 불일치');return}
+      if(GH.ok()){await sync();if(Diary.hasLock()){toast('다른 기기에서 설정된 비밀번호 있음');renderDiary();return}}
+      await Diary.setup(pw);toast('일기 비밀번호 설정됨');
+    }else if(!await Diary.unlock(pw)){const g=$('#dy-gate');g.classList.remove('shake');void g.offsetWidth;g.classList.add('shake');toast('비밀번호 오류');return}
+    $('#dy-pw').value=$('#dy-pw2').value='';renderDiary();
+  }finally{$('#dy-go').disabled=false}
+};
+$('#dy-pw').addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(gateMode==='setup')$('#dy-pw2').focus();else $('#dy-go').click()});
+$('#dy-pw2').addEventListener('keydown',e=>{if(e.key==='Enter')$('#dy-go').click()});
+$('#dy-lock').onclick=()=>{Diary.lock();toast('잠금')};
+$('#dy-list').addEventListener('click',async e=>{const c=e.target.closest('.dent');if(!c)return;const n=notes[c.dataset.r];const o=n&&await Diary.read(n);if(o)openDiary(c.dataset.r,o)});
+
+function openDiary(rel,o){
+  const isNew=!rel;const now=Date.now();
+  let loc=o?.loc||null,locP=null;
+  sheet(`<h2>${isNew?'새 일기':'일기'}</h2>
+    <div class="dmeta">🕒 ${fmtDT(o?.created||now)}${o?.edited&&o.edited-o.created>60000?` <span style="opacity:.6">(수정 ${fmtDT(o.edited)})</span>`:''}<br>📍 <span id="dy-loc">${isNew?'위치 확인 중…':locLine(loc)}</span></div>
+    <div class="f"><textarea id="dy-text" placeholder="오늘 하루는…">${esc(o?.text||'')}</textarea></div>
+    <div class="btns">${isNew?'':'<button class="btn dan glass" id="dy-del">삭제</button>'}<button class="btn glass" id="dy-x">닫기</button><button class="btn pri" id="dy-ok">저장</button></div>`);
+  if(isNew){setTimeout(()=>$('#dy-text').focus(),350);locP=getPlace().then(l=>{loc=l;const el=$('#dy-loc');if(el)el.innerHTML=locLine(l)})}
+  $('#dy-x').onclick=closeSheet;
+  $('#dy-ok').onclick=async()=>{
+    const text=$('#dy-text').value;if(!text.trim())return toast('내용 입력');
+    if(locP&&!loc){$('#dy-ok').textContent='위치 확인 중…';await Promise.race([locP,new Promise(r=>setTimeout(r,5000))])}
+    const d=new Date(o?.created||now);
+    const r=rel||uniqueRel('_diary',`${ymd(d).replace(/-/g,'')}-${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}`);
+    await Diary.write(r,{created:o?.created||now,edited:isNew?null:Date.now(),loc,text});
+    closeSheet();toast('일기 저장됨 (암호화)');renderDiaryList();
+  };
+  if(!isNew)$('#dy-del').onclick=()=>{if(!confirm('이 일기를 삭제할까요?'))return;removeNote(rel);closeSheet();renderDiaryList();toast('삭제됨')};
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&Diary.key){Diary.lock()}});
+
 /* ========== 설정 ========== */
 const F={owner:'ghOwner',repo:'ghRepo',branch:'ghBranch',dir:'ghDir',token:'ghToken',gclient:'gClient',gcal:'gCal'};
 function fillSet(){for(const [k,v] of Object.entries(F))$('#s-'+k).value=cfg[v]||'';$('#s-info').textContent=`메모 ${liveNotes().length}개 · 폴더 ${allFolders().length}개 · 미동기화 ${Object.values(notes).filter(n=>n.dirty).length}건`}
@@ -646,17 +785,18 @@ $('#s-import').onclick=async()=>{let c='';try{c=await navigator.clipboard.readTe
 $('#s-reset').onclick=()=>{if(!confirm('이 기기의 메모 캐시를 지웁니다. 미동기화 메모는 사라집니다. 계속할까요?'))return;notes={};folders={};persist();toast('초기화됨');sync();renderNotes();loadDaily();fillSet()};
 
 /* ========== 내비게이션 ========== */
-const ORDER=['today','notes','set'];
+const ORDER=['today','notes','diary','set'];
 function show(v){
   if(editing&&v!=='editor'){const r=editing;editing=null;edFlushFor(r)}
   document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
   $('#tabbar').classList.toggle('hide',v==='editor');
-  const i=ORDER.indexOf(v);if(i>=0){document.querySelectorAll('.tab').forEach((t,j)=>t.classList.toggle('on',j===i));$('#lens').style.transform=`translateX(${i*78}px)`}
-  if(v==='set')fillSet();if(v==='notes')renderNotes();
+  const i=ORDER.indexOf(v);if(i>=0){document.querySelectorAll('.tab').forEach((t,j)=>t.classList.toggle('on',j===i));$('#lens').style.transform=`translateX(${i*68}px)`}
+  if(v!=='diary'&&Diary.key)Diary.lock();
+  if(v==='set')fillSet();if(v==='notes')renderNotes();if(v==='diary')renderDiary();
 }
 function edFlushFor(r){editing=r;closeEditor()}
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{if(t.dataset.v==='today')flushDaily();show(t.dataset.v)});
-$('#fab').onclick=()=>{const v=document.querySelector('.view.on').id;if(v==='v-today'){const d=new Date();const m=ymd(sel)===ymd(d)?Math.ceil((d.getHours()*60+d.getMinutes())/30)*30:540;openEvent({title:'',desc:'',s:Math.min(1410,m),e:Math.min(1440,m+60)})}else{show('notes');newNote()}};
+$('#fab').onclick=()=>{const v=document.querySelector('.view.on').id;if(v==='v-diary'){if(Diary.key)openDiary(null,null);else $('#dy-pw').focus();return}if(v==='v-today'){const d=new Date();const m=ymd(sel)===ymd(d)?Math.ceil((d.getHours()*60+d.getMinutes())/30)*30:540;openEvent({title:'',desc:'',s:Math.min(1410,m),e:Math.min(1440,m+60)})}else{show('notes');newNote()}};
 $('#btn-sync').onclick=()=>{sync();Cal.load()};
 $('#g-login').onclick=()=>{if(!cfg.gClient){show('set');toast('Client ID 입력 후 구글 로그인');return}GCal.login(GCal.had())};
 addEventListener('pagehide',()=>{flushDaily();edFlush()});
